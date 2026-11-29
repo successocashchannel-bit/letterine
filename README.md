@@ -1,13 +1,16 @@
 # 🌈 Letterine e Colori / Letters & Colors
 
-App per bambini (italiano + inglese): lettere, numeri, traccia, disegno libero e colorazione. Funziona offline e si installa come app (PWA).
+App per bambini (italiano + inglese), offline e installabile (PWA).
+
+**Schede:** Lettere (A-Z, numeri 0-100, pronuncia e "Ripeti" con il microfono) · Traccia (con verifica reale, maiuscolo/minuscolo) · Gioca (trova la lettera/numero, conta) · Disegna (secchiello, annulla, salva PNG) · Colora (5 scene). Stelle salvate sul dispositivo.
 
 ## Pubblicare su GitHub Pages
-1. Crea un repository su github.com (es. `letterine`) e carica tutti i file di questa cartella nella radice.
-2. Vai in **Settings → Pages**, scegli **Deploy from a branch**, branch `main`, cartella `/ (root)`.
-3. Dopo un minuto l'app è online su `https://TUO-UTENTE.github.io/letterine/`.
+1. Crea un repository (es. `letterine`) e carica tutti i file nella radice.
+2. **Settings → Pages → Deploy from a branch**, branch `main`, cartella `/ (root)`.
+3. Online su `https://TUO-UTENTE.github.io/letterine/` (HTTPS: necessario per il microfono).
 
-## Installare
-- **Android (Chrome):** menu ⋮ → *Installa app*.
-- **iPhone/iPad (Safari):** Condividi → *Aggiungi a schermata Home*.
-- **Computer (Chrome/Edge):** icona di installazione nella barra degli indirizzi.
+## Microfono
+Usa il riconoscimento vocale del browser: funziona bene con **Chrome su Android** (serve connessione) e Chrome/Edge su computer. Su iPhone/Safari è limitato o assente: l'app lo segnala e il resto funziona.
+
+## Aggiornare
+Se cambi i file, incrementa `V` in `sw.js` (es. `letterine-v3`).

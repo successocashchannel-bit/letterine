@@ -1,1 +1,32 @@
-{"name":"Letterine e Colori","short_name":"Letterine","description":"Impara lettere e numeri, disegna e colora · Learn letters and numbers, draw and color","lang":"it","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#fff7e6","theme_color":"#ff7a59","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+ "name": "Letterine e Colori",
+ "short_name": "Letterine",
+ "description": "Lettere, numeri 0-100, pronuncia, traccia, giochi e colori · Letters, numbers, tracing, games and coloring",
+ "lang": "it",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#fff7e6",
+ "theme_color": "#ff7a59",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./"
+}
