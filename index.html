@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Letterine e Colori</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff7a59">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Letterine">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff7e6;--card:#fff;--ink:#3b2f4a;--acc:#ff7a59;--line:#ffd9a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2236;--card:#3a3050;--ink:#fdf3ff;--acc:#ff8e6e;--line:#55466e}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Comic Sans MS","Chalkboard SE","Trebuchet MS",sans-serif;min-height:100vh;-webkit-user-select:none;user-select:none}
+main{max-width:720px;margin:0 auto;padding:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+h1{font-size:1.4rem;margin:0}
+#lang{font:inherit;font-size:1rem;padding:8px 14px;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+nav button{font:inherit;font-size:.9rem;padding:10px 2px;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;cursor:pointer}
+nav button b{display:block;font-size:1.5rem}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.grid button{font:inherit;font-size:1.8rem;font-weight:bold;aspect-ratio:1;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;cursor:pointer}
+.big{background:var(--card);border-radius:24px;border:3px solid var(--line);text-align:center;padding:14px;margin-bottom:12px}
+.big .l{font-size:6rem;line-height:1;color:var(--acc);font-weight:bold}
+.big .e{font-size:3.4rem;line-height:1.2;word-break:break-all}.big .w{font-size:1.6rem}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;margin:8px 0;flex-wrap:wrap}
+.btn{font:inherit;font-size:1.1rem;padding:10px 18px;border:3px solid var(--acc);border-radius:16px;background:var(--acc);color:#fff;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.paper{position:relative;width:100%;aspect-ratio:4/3;background:#fff;border-radius:20px;border:3px solid var(--line);overflow:hidden}
+.guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:bold;color:transparent;-webkit-text-stroke:3px #bbb;pointer-events:none;font-family:"Trebuchet MS",sans-serif}
+.paper canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.pal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.pal button{width:40px;height:40px;border-radius:50%;border:4px solid var(--card);box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.pal button.on{box-shadow:0 0 0 4px var(--ink)}
+.paper svg{width:100%;height:100%;display:block}
+.paper svg .f{cursor:pointer;stroke:#444;stroke-width:3;stroke-linejoin:round}
+.sz{display:flex;gap:6px}
+.sz button{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sz button.on{border-color:var(--acc)}
+.sz i{display:block;background:var(--ink);border-radius:50%}
+.star{text-align:center;font-size:1.2rem;min-height:1.6em}
+</style></head><body><main>
+<header><h1>🌈 <span id="ttl"></span></h1><button id="lang"></button></header>
+<nav id="nav">
+<button data-t="let" class="on"><b>🔤</b><span></span></button>
+<button data-t="tr"><b>✏️</b><span></span></button>
+<button data-t="dr"><b>🖍️</b><span></span></button>
+<button data-t="co"><b>🎨</b><span></span></button>
+</nav>
+
+<section id="let" class="on">
+<div class="row kd"><button class="btn alt" data-k="abc">ABC</button><button class="btn alt" data-k="num">123</button></div>
+<div class="big" id="big"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="tr">
+<div class="row kd"><button class="btn alt" data-k="abc">ABC</button><button class="btn alt" data-k="num">123</button></div>
+<div class="row"><button class="btn alt" id="tp">◀</button><span id="tl" style="font-size:1.6rem;min-width:140px;text-align:center"></span><button class="btn alt" id="tn">▶</button></div>
+<div class="paper" id="tpaper"><div class="guide" id="guide"></div><canvas id="tc"></canvas></div>
+<div class="star" id="star"></div>
+<div class="row"><button class="btn alt" id="tcl"></button><button class="btn" id="tsay"></button></div>
+</section>
+
+<section id="dr">
+<div class="paper"><canvas id="dc"></canvas></div>
+<div class="row">
+<div class="sz" id="sz"><button data-s="5" class="on"><i style="width:6px;height:6px"></i></button><button data-s="14"><i style="width:14px;height:14px"></i></button><button data-s="30"><i style="width:26px;height:26px"></i></button></div>
+<button class="btn alt" id="er"></button>
+<button class="btn alt" id="dcl"></button>
+</div>
+</section>
+
+<div class="pal" id="pal"></div>
+
+<section id="co">
+<div class="row"><button class="btn alt" id="cp">◀</button><span id="cn" style="font-size:1.4rem;min-width:140px;text-align:center"></span><button class="btn alt" id="cnx">▶</button></div>
+<div class="paper" id="scene"></div>
+<div class="row"><button class="btn alt" id="ccl"></button></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const IT_L=[["A","Ape","🐝"],["B","Barca","⛵"],["C","Casa","🏠"],["D","Dado","🎲"],["E","Elefante","🐘"],["F","Fiore","🌸"],["G","Gatto","🐱"],["H","Hotel","🏨"],["I","Isola","🏝️"],["L","Luna","🌙"],["M","Mela","🍎"],["N","Nave","🚢"],["O","Orso","🐻"],["P","Pesce","🐟"],["Q","Quadro","🖼️"],["R","Rana","🐸"],["S","Sole","☀️"],["T","Tartaruga","🐢"],["U","Uva","🍇"],["V","Volpe","🦊"],["Z","Zebra","🦓"]];
+const EN_L=[["A","Apple","🍎"],["B","Ball","⚽"],["C","Cat","🐱"],["D","Dog","🐶"],["E","Elephant","🐘"],["F","Fish","🐟"],["G","Giraffe","🦒"],["H","Hat","🎩"],["I","Ice cream","🍦"],["J","Juice","🧃"],["K","Kite","🪁"],["L","Lion","🦁"],["M","Moon","🌙"],["N","Nest","🪺"],["O","Orange","🍊"],["P","Pig","🐷"],["Q","Queen","👑"],["R","Rabbit","🐰"],["S","Sun","☀️"],["T","Tree","🌳"],["U","Umbrella","☂️"],["V","Van","🚐"],["W","Whale","🐋"],["X","Xylophone","🎹"],["Y","Yo-yo","🪀"],["Z","Zebra","🦓"]];
+const NW={it:["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci"],en:["zero","one","two","three","four","five","six","seven","eight","nine","ten"]};
+const T={
+it:{ttl:"Letterine e Colori",tabs:["Lettere","Traccia","Disegna","Colora"],tap:"Tocca una lettera!",tapN:"Tocca un numero!",clr:"🗑️ Ricomincia",say:"🔊 Ascolta",er:"🧽 Gomma",cl:"🗑️ Pulisci",ok:"⭐ Bravo! ⭐",okS:"Bravo!",btn:"English 🇬🇧",sp:"it-IT",sc:["🏠 La casa","🐟 Il pesce","🌸 Il fiore"],let:(l,w)=>`${l} come ${w}`},
+en:{ttl:"Letters & Colors",tabs:["Letters","Trace","Draw","Color"],tap:"Tap a letter!",tapN:"Tap a number!",clr:"🗑️ Start over",say:"🔊 Listen",er:"🧽 Eraser",cl:"🗑️ Clear",ok:"⭐ Well done! ⭐",okS:"Well done!",btn:"Italiano 🇮🇹",sp:"en-US",sc:["🏠 The house","🐟 The fish","🌸 The flower"],let:(l,w)=>`${l} is for ${w}`}};
+let lang="it";try{lang=localStorage.getItem("lg")||((navigator.language||"").slice(0,2)==="en"?"en":"it")}catch(e){}
+let kind="abc",cur=-1,tl=0,sc=0,strokes=0;
+const t=()=>T[lang];
+function items(){if(kind==="num")return NW[lang].map((w,i)=>[String(i),w,i?"⭐".repeat(i):"🚫",w]);
+ return(lang==="it"?IT_L:EN_L).map(([l,w,e])=>[l,w,e,t().let(l,w)])}
+function say(s){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=t().sp;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const COL=["#e53935","#fb8c00","#fdd835","#43a047","#00acc1","#1e88e5","#8e24aa","#ec407a","#795548","#212121","#ffffff"];
+let color=COL[0],size=5,erase=false;
+
+// Tabs
+const nav=$("#nav");
+nav.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ nav.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t));
+ $("#pal").style.display=b.dataset.t==="let"?"none":"flex";
+ if(b.dataset.t==="tr"){initC(tc);fit()}if(b.dataset.t==="dr")initC(dc)};
+$("#pal").style.display="none";
+
+// Palette
+COL.forEach((c,i)=>{const b=document.createElement("button");b.style.background=c;if(!i)b.className="on";
+ b.onclick=()=>{color=c;erase=false;$("#er").classList.remove("on");$("#pal").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};$("#pal").append(b)});
+
+// Learn
+function show(i){cur=i;const[s,w,e,sp]=items()[i];
+ $("#big").innerHTML=kind==="num"?`<div class="l">${s}</div><div class="e">${e}</div><div class="w"><b>${w}</b></div>`:`<div class="l">${s} ${s.toLowerCase()}</div><div class="e">${e}</div><div class="w">${sp.replace(w,"<b>"+w+"</b>")}</div>`;say(sp)}
+function buildGrid(){$("#grid").innerHTML="";items().forEach((x,i)=>{const b=document.createElement("button");b.textContent=x[0];b.onclick=()=>show(i);$("#grid").append(b)});
+ cur=-1;$("#big").innerHTML=`<div class="e">👆</div><div class="w">${kind==="num"?t().tapN:t().tap}</div>`}
+$("#big").onclick=()=>{if(cur>=0)show(cur)};
+
+// Canvas
+const tc=$("#tc"),dc=$("#dc");
+function initC(c){if(c._ok)return;c._ok=1;const x=c.getContext("2d");c._x=x;let d=false,p;
+ const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{d=true;c.setPointerCapture(e.pointerId);p=pos(e);st(x);x.beginPath();x.moveTo(...p);x.lineTo(p[0]+.1,p[1]);x.stroke()};
+ c.onpointermove=e=>{if(!d)return;const q=pos(e);st(x);x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke();p=q};
+ c.onpointerup=c.onpointercancel=()=>{d=false;if(c===tc)praise()};
+ const r=c.parentElement.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2}
+function st(x){x.lineCap=x.lineJoin="round";x.lineWidth=size*(x.canvas.width/600);x.globalCompositeOperation=erase?"destination-out":"source-over";x.strokeStyle=color}
+function fit(){const h=$("#tpaper").getBoundingClientRect().height,n=$("#guide").textContent.length;$("#guide").style.fontSize=h*.95/(n>1?1.7:1)+"px"}
+function setT(i){const a=items();tl=(i+a.length)%a.length;const[s,w,e]=a[tl];
+ $("#tl").textContent=kind==="num"?`${s} · ${w}`:`${s} ${s.toLowerCase()} ${e}`;$("#guide").textContent=s;
+ if(tc._x)tc._x.clearRect(0,0,tc.width,tc.height);strokes=0;$("#star").textContent="";fit()}
+function praise(){if(++strokes===2){$("#star").textContent=t().ok;say(t().okS)}}
+$("#tp").onclick=()=>setT(tl-1);$("#tn").onclick=()=>setT(tl+1);
+$("#tcl").onclick=()=>setT(tl);$("#tsay").onclick=()=>say(items()[tl][3]);
+$("#dcl").onclick=()=>dc._x&&dc._x.clearRect(0,0,dc.width,dc.height);
+$("#er").onclick=e=>{erase=!erase;e.currentTarget.classList.toggle("on",erase)};
+$("#sz").onclick=e=>{const b=e.target.closest("button");if(!b)return;size=+b.dataset.s;$("#sz").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};
+
+// ABC / 123
+document.querySelectorAll(".kd").forEach(r=>r.onclick=e=>{const b=e.target.closest("button");if(!b)return;kind=b.dataset.k;tl=0;sync()});
+function sync(){document.querySelectorAll(".kd button").forEach(b=>b.classList.toggle("on",b.dataset.k===kind));buildGrid();setT(0)}
+
+// Scenes
+const S=[`<svg viewBox="0 0 400 300"><rect class="f" x="0" y="0" width="400" height="300" fill="#fff"/><rect class="f" x="0" y="220" width="400" height="80" fill="#fff"/><circle class="f" cx="330" cy="60" r="32" fill="#fff"/><rect class="f" x="110" y="130" width="150" height="110" fill="#fff"/><polygon class="f" points="95,135 185,65 275,135" fill="#fff"/><rect class="f" x="170" y="175" width="40" height="65" fill="#fff"/><rect class="f" x="125" y="150" width="30" height="30" fill="#fff"/><rect class="f" x="225" y="150" width="30" height="30" fill="#fff"/><rect class="f" x="320" y="170" width="18" height="70" fill="#fff"/><circle class="f" cx="329" cy="150" r="38" fill="#fff"/></svg>`,
+`<svg viewBox="0 0 400 300"><rect class="f" x="0" y="0" width="400" height="300" fill="#fff"/><rect class="f" x="0" y="250" width="400" height="50" fill="#fff"/><ellipse class="f" cx="190" cy="140" rx="100" ry="62" fill="#fff"/><polygon class="f" points="280,140 350,90 350,190" fill="#fff"/><polygon class="f" points="150,85 200,50 220,90" fill="#fff"/><circle class="f" cx="135" cy="125" r="12" fill="#fff"/><circle class="f" cx="60" cy="60" r="16" fill="#fff"/><circle class="f" cx="90" cy="30" r="10" fill="#fff"/><polygon class="f" points="300,250 320,190 340,250" fill="#fff"/><polygon class="f" points="50,250 70,200 90,250" fill="#fff"/></svg>`,
+`<svg viewBox="0 0 400 300"><rect class="f" x="0" y="0" width="400" height="300" fill="#fff"/><rect class="f" x="0" y="240" width="400" height="60" fill="#fff"/><rect class="f" x="193" y="140" width="14" height="105" fill="#fff"/><ellipse class="f" cx="165" cy="200" rx="30" ry="12" fill="#fff"/><ellipse class="f" cx="235" cy="185" rx="30" ry="12" fill="#fff"/><ellipse class="f" cx="200" cy="55" rx="26" ry="38" fill="#fff"/><ellipse class="f" cx="200" cy="145" rx="26" ry="38" fill="#fff"/><ellipse class="f" cx="155" cy="100" rx="38" ry="26" fill="#fff"/><ellipse class="f" cx="245" cy="100" rx="38" ry="26" fill="#fff"/><circle class="f" cx="200" cy="100" r="24" fill="#fff"/></svg>`];
+function setS(i){sc=(i+S.length)%S.length;$("#cn").textContent=t().sc[sc];$("#scene").innerHTML=S[sc]}
+$("#scene").onclick=e=>{if(e.target.classList.contains("f"))e.target.setAttribute("fill",color)};
+$("#cp").onclick=()=>setS(sc-1);$("#cnx").onclick=()=>setS(sc+1);$("#ccl").onclick=()=>setS(sc);
+
+// Language
+function applyLang(){const x=t();document.documentElement.lang=lang;document.title=x.ttl;$("#ttl").textContent=x.ttl;$("#lang").textContent=x.btn;
+ nav.querySelectorAll("span").forEach((s,i)=>s.textContent=x.tabs[i]);
+ $("#tcl").textContent=x.clr;$("#ccl").textContent=x.clr;$("#tsay").textContent=x.say;$("#er").textContent=x.er;$("#dcl").textContent=x.cl;
+ sync();setS(sc)}
+$("#lang").onclick=()=>{lang=lang==="it"?"en":"it";try{localStorage.setItem("lg",lang)}catch(e){}applyLang()};
+addEventListener("resize",fit);
+applyLang();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
